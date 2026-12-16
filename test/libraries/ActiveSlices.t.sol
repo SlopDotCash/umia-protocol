@@ -87,4 +87,21 @@ contract ActiveSlicesTest is Test {
         vm.expectRevert(ActiveSlices.InvalidSlice.selector);
         harness.toPositions(key, alm, price, tick, two);
     }
+
+    function test_RejectsSlicesEntirelyOutsideUsableTickSpan() public {
+        int24 maxTick = TickMath.maxUsableTick(SPACING);
+        int24 tick = maxTick - 600;
+        vm.expectRevert(ActiveSlices.InvalidSlice.selector);
+        harness.toPositions(key, edgeAlm, TickMath.getSqrtPriceAtTick(tick), tick, _one(1_200, 2_400, 10_000));
+
+        int24 minTick = TickMath.minUsableTick(SPACING);
+        tick = minTick + 600;
+        vm.expectRevert(ActiveSlices.InvalidSlice.selector);
+        harness.toPositions(key, edgeAlm, TickMath.getSqrtPriceAtTick(tick), tick, _one(-2_400, -1_200, 10_000));
+    }
+
+    function test_RejectsInvertedSlice() public {
+        vm.expectRevert(ActiveSlices.InvalidSlice.selector);
+        harness.toPositions(key, alm, TickMath.getSqrtPriceAtTick(0), 0, _one(600, -600, 10_000));
+    }
 }
