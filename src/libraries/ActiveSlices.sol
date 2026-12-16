@@ -55,7 +55,13 @@ library ActiveSlices {
             int256 lower = int256(center) + s.tickLowerOffset;
             int256 upper = int256(center) + s.tickUpperOffset;
             if (lower < minTick) lower = minTick;
+            if (lower > maxTick) lower = maxTick;
+            if (upper < minTick) upper = minTick;
             if (upper > maxTick) upper = maxTick;
+            // A slice that is inverted, or lies entirely outside the usable span, has no
+            // width left after clamping; reject it here instead of building a position
+            // with tickLower >= tickUpper (or reverting inside TickMath).
+            if (lower >= upper) revert InvalidSlice();
             // One wei of headroom per side: the pool rounds the owed amounts up.
             uint256 amount0 = balance0 * s.bps / MAX_BPS;
             uint256 amount1 = balance1 * s.bps / MAX_BPS;
