@@ -34,6 +34,10 @@ contract CPMMHarness {
     function getAmountIn(uint256 amountOut, uint256 reserveIn, uint256 reserveOut) external pure returns (uint256) {
         return CPMM._getAmountIn(amountOut, reserveIn, reserveOut);
     }
+
+    function getPriceX96(uint256 reserve0, uint256 reserve1, bool zeroForOne) external pure returns (uint256) {
+        return CPMM._getPriceX96(reserve0, reserve1, zeroForOne);
+    }
 }
 
 /// @notice Differential tests of the decision-market CPMM against exact rational references.
@@ -121,5 +125,14 @@ contract CPMMTest is Test {
         }
         assertGe(h.getAmountOut(lo - lo * fee / BPS, rin, rout), amountOut, "exact-in at the exact-out gross");
         assertLe(r.amountIn - lo, 3, "exact-out overcharges vs exact-in");
+    }
+
+    function test_getPriceX96_zeroReserveReturnsZeroInBothDirections() public view {
+        assertEq(h.getPriceX96(0, 0, true), 0);
+        assertEq(h.getPriceX96(0, 0, false), 0);
+        assertEq(h.getPriceX96(1e18, 0, true), 0);
+        assertEq(h.getPriceX96(1e18, 0, false), 0);
+        assertEq(h.getPriceX96(0, 1e18, true), 0);
+        assertEq(h.getPriceX96(0, 1e18, false), 0);
     }
 }

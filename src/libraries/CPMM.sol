@@ -159,7 +159,9 @@ library CPMM {
         pure
         returns (uint256 priceX96)
     {
-        if (reserve0 == 0) return 0;
+        // An empty side has no price in either direction; without this the
+        // zeroForOne == false path divided by reserve1 and panicked when it was 0.
+        if (reserve0 == 0 || reserve1 == 0) return 0;
         if (zeroForOne) {
             // Price of token0 in terms of token1
             priceX96 = FullMath.mulDiv(reserve1, FixedPoint96.Q96, reserve0);
