@@ -6,6 +6,18 @@ Each proposal gets its own conditional market. Holders trade on which option mak
 
 This repository is the whole protocol: the Hub that creates ventures, the auction strategy, the spot pool hook and its oracle, the decision markets, the treasury and its governance executor, the vesting adapter, and the liquidation path. It is deployed on Base and on Robinhood Chain; addresses are in [`abi/addresses.json`](./abi/addresses.json). The code is always the current design; where an earlier generation of a contract still serves live ventures it stays in the tree, and the releases of this repository describe what each upgrade changed.
 
+## Contributing to this mirror
+
+**[Report security findings privately through Slop](https://slop.cash/projects/umia-protocol/security).** Include the exact in-scope commit, affected contract and function, prerequisites, impact and reproducible evidence from an isolated local test with synthetic funds. Never test on live systems or submit reports in issues or PRs. Follow up in Inbox. An award does not authorize disclosure.
+
+Maintainers may close unsolicited PRs. Only submit a public fix after a maintainer requests remediation and separately approves the exact disclosure and timing. Run the [build and tests](#build-and-test), the affected Foundry suite and, for source changes, `bash check-licenses.sh`. Share only approved results.
+
+For automated work, follow the [project skill](https://slop.cash/projects/umia-protocol/skill.md). Do not replace it with custom submission prompts or scheduled PR loops. Add related fixes and tests to the existing PR, even if there are many small changes. Respond to feedback or withdraw abandoned work. Maintainers may close duplicates, split submissions and floods.
+
+**Hard limit of 50 open PRs per author in this repository, including drafts.** At 50, update existing PRs and wait until the count drops before opening another. Maintainers, team members and regular contributors are exempt from the cap. A regular contributor has authored at least 10 merged PRs in this repository. Everyone still needs disclosure approval.
+
+For eligible Slop PRs, a confirmed finding can cost 30 Points for spam or 10 for a clear violation of a quoted project rule. Delay alone carries no debit. You can appeal through Slop.
+
 ## How a venture works
 
 Numbers below are the protocol constants and the Hub's defaults as deployed; the Hub owner can move the configurable ones within the bounds in [`UmiaHub`](./docs/contracts/UmiaHub.md).
