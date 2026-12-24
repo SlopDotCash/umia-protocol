@@ -14,7 +14,7 @@ Maintainers may close unsolicited PRs. Only submit a public fix after a maintain
 
 For automated work, follow the [project skill](https://slop.cash/projects/umia-protocol/skill.md). Do not replace it with custom submission prompts or scheduled PR loops. Add related fixes and tests to the existing PR, even if there are many small changes. Respond to feedback or withdraw abandoned work. Maintainers may close duplicates, split submissions and floods.
 
-**Hard limit of 50 open PRs per author in this repository, including drafts.** At 50, update existing PRs and wait until the count drops before opening another. Maintainers, team members and regular contributors are exempt from the cap. A regular contributor has authored at least 10 merged PRs in this repository. Everyone still needs disclosure approval.
+**Hard limit of 50 open PRs per author in this repository, including drafts.** The cap applies to regular contributors regardless of past merges. Only maintainers and team members are exempt. At 50, update existing PRs and wait until the count drops before opening another. When 50 earlier PRs are still open, the repository closes the new submission and leaves the earlier PRs alone. Consolidate related work or ask a maintainer to reconsider on the closed PR without sharing private findings. Everyone still needs disclosure approval.
 
 For eligible Slop PRs, a confirmed finding can cost 30 Points for spam or 10 for a clear violation of a quoted project rule. Delay alone carries no debit. You can appeal through Slop.
 
